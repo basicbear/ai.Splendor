@@ -1,0 +1,3 @@
+# UV workspace root — not a package itself
+[tool.uv.workspace]
+members = ["game", "ai"]
