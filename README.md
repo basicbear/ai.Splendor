@@ -14,11 +14,29 @@ ai.Splendor/
 
 Requires [uv](https://docs.astral.sh/uv/) and Python ≥ 3.10.
 
+**Install everything**
 ```bash
 uv sync
 ```
+Installs both `splendor-game` and `splendor-ai` into a shared `.venv` at the repo root.
 
-This installs both workspace packages (`splendor-game` and `splendor-ai`) in editable mode.
+**Install only one package**
+```bash
+# game engine only (no torch)
+cd game && uv sync
+
+# AI package only (includes splendor-game)
+cd ai && uv sync
+```
+
+**Run a specific package's scripts**
+```bash
+# from the repo root
+uv run --package splendor-ai python -m ai.train
+
+# or from inside ai/
+cd ai && uv run python -m ai.train
+```
 
 ## Training
 
@@ -37,6 +55,6 @@ from splendor.env import SplendorEnv
 
 env = SplendorEnv(num_players=2)
 obs, info = env.reset(seed=42)
-print(obs.shape)           # (146,)
+print(obs.shape)           # (184,)
 print(len(info["legal_actions"]))
 ```

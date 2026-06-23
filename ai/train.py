@@ -59,7 +59,9 @@ def train(
     checkpoint_dir: str = "checkpoints",
 ):
     os.makedirs(checkpoint_dir, exist_ok=True)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if not torch.cuda.is_available():
+        raise SystemExit("No GPU detected. Training requires CUDA.")
+    device = "cuda"
     print(f"Training on {device}")
 
     model = SplendorNet()
